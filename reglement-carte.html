@@ -5,30 +5,45 @@
 <meta name="theme-color" content="#183c2b">
 <title>Règlement & carte mentale — Les Shrekiens</title>
 <style>
-:root{--green:#315f3b;--deep:#173b29;--lime:#b9d69a;--cream:#f7f8f2;--ink:#1d2b21;--muted:#66746a;--line:#e1e8dd;--gold:#e5b64c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:radial-gradient(circle at 85% 10%,#668f54 0,transparent 32%),linear-gradient(125deg,#142f22,#315f3b 65%,#477b48);color:white;padding:22px max(20px,calc((100% - 1120px)/2)) 56px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:45px}nav a{color:white;text-decoration:none;font-weight:650}.navlinks{display:flex;gap:9px;flex-wrap:wrap}.navlinks a,.back{border:1px solid #ffffff55;border-radius:99px;padding:7px 12px;font-size:13px}
-.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#cce5bd;font-weight:800}h1{font-size:clamp(34px,6vw,60px);line-height:1.02;max-width:780px;margin:12px 0}header p{max-width:720px;color:#e4eee0;margin:16px 0 0;font-size:16px}
-main{max-width:1120px;margin:30px auto;padding:0 20px 70px}.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.tag{background:#e8f0e2;color:#315f3b;padding:7px 12px;border-radius:99px;font-weight:750;font-size:12px}
-h2{font-size:25px;line-height:1.2;margin:0 0 8px}h3{font-size:18px;margin:0 0 10px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #203b240b}.card.wide{grid-column:1/-1}.eyebrow{color:#58814e;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:7px}
-ul{padding-left:20px;margin:9px 0 0}li{margin:5px 0}.sub{color:var(--muted);font-size:13px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{background:#f0f4ed;border:1px solid #e0e9dc;border-radius:9px;padding:7px 10px;font-size:13px}
-.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.role{background:#f6f8f3;border:1px solid var(--line);border-radius:12px;padding:11px 12px}.role b{display:block;color:#315f3b}
-.prizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.prize{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfb}.prize strong{display:block;margin-bottom:5px}.prize small{color:var(--muted)}
-.callout{border-left:4px solid var(--gold);background:#fff9e9;padding:13px 15px;border-radius:0 12px 12px 0;margin-top:13px}
-details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-top:9px}summary{cursor:pointer;font-weight:700;color:#315f3b}
-.source{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:14px}
-footer{background:#172d20;color:#dce8d9;padding:25px 20px;text-align:center}footer a{color:#cce5bd}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.roles,.prizes{grid-template-columns:1fr}header{padding:20px 18px 42px}main{padding:0 13px 45px}.card{padding:16px}nav{margin-bottom:32px}}
+:root{--bg:#07100b;--panel:#0d1911;--lime:#91c943;--lime2:#b5df68;--cream:#f1f0e5;--muted:#a3afa0;--line:#26392a;--gold:#d8b45d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 18%,#20351a 0,transparent 34%),radial-gradient(ellipse at 92% 70%,#282719 0,transparent 27%),#07100b;color:var(--cream);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#91c94326 1.4px,transparent 1.4px);background-size:34px 34px;opacity:.5}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#09120d 0%,#0b160eeb 100%);border-bottom:1px solid #263329;padding:18px max(22px,calc((100% - 1420px)/2)) 68px}
+header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #85b83b2c;border-radius:50%;pointer-events:none}
+header:before{width:560px;height:560px;left:-230px;top:75px;box-shadow:0 0 0 26px #85b83b08,0 0 0 54px #85b83b06}
+header:after{width:440px;height:440px;right:-170px;top:220px;border-style:dashed;border-color:#d8b45d55}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:1420px;margin:0 auto 62px;position:relative;z-index:2}
+nav>a:first-child{display:flex;align-items:center;gap:12px;color:var(--cream);font-family:Georgia,serif;font-size:23px;font-weight:800;line-height:1;text-decoration:none}
+nav>a:first-child:before{content:"S";display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:var(--lime);color:#09120d;font:bold 24px Georgia;box-shadow:0 0 28px #91c94330}
+.navlinks{display:flex;gap:clamp(9px,1.8vw,22px);align-items:center;flex-wrap:wrap}.navlinks a{color:#c1cbbd;text-decoration:none;font-weight:650;font-size:14px;transition:color .2s;border:0;border-radius:0;padding:0}.navlinks a:hover{color:var(--lime2)}
+.navlinks a:last-child{border:1px solid #ffffff35;border-radius:99px;padding:9px 16px}
+.kicker{text-transform:uppercase;letter-spacing:.23em;font-size:11px;color:var(--lime2);font-weight:850;text-align:center}
+header h1{font:clamp(42px,7vw,88px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.05em;text-transform:uppercase;text-align:center;max-width:1000px;margin:22px auto 15px;color:var(--cream)}
+header h1:after{content:"";display:inline-block;width:12px;height:12px;margin:0 0 7px 12px;border-radius:50%;background:var(--lime);box-shadow:0 0 22px #91c943}
+header p{max-width:780px;margin:0 auto;color:#aab5a8;font-size:clamp(15px,2vw,18px);text-align:center}
+main{max-width:1420px;margin:0 auto;padding:36px 24px 80px;position:relative}.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.tag{background:#91c94316;color:var(--lime2);border:1px solid #91c94355;padding:7px 13px;border-radius:99px;font-weight:750;font-size:12px}
+h2{font:clamp(25px,3vw,35px)/1.15 Georgia,serif;margin:0 0 8px;color:var(--cream)}h3{font:700 19px/1.25 Georgia,serif;margin:0 0 10px;color:var(--cream)}.muted,.sub{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{position:relative;background:linear-gradient(145deg,#102017f2,#0b160ff2);border:1px solid #314733;border-radius:20px;padding:21px;box-shadow:0 20px 60px #0005;overflow:hidden}.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#91c94308,transparent 38%,transparent 72%,#d8b45d08)}.card>*{position:relative}.card.wide{grid-column:1/-1}
+.eyebrow{color:var(--lime2);font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:850;margin-bottom:8px}
+ul{padding-left:20px;margin:9px 0 0}li{margin:5px 0;color:#dce5d8}li::marker{color:var(--lime)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{background:#91c94312;border:1px solid #91c94345;color:#d9e8ca;border-radius:9px;padding:7px 10px;font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.role{background:#14251a;border:1px solid #304532;border-radius:12px;padding:11px 12px;color:#dce5d8}.role b{display:block;color:var(--lime2)}
+.prizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.prize{border:1px solid #304532;border-radius:12px;padding:12px;background:#142019;color:#e3e9df}.prize strong{display:block;margin-bottom:5px;color:var(--lime2)}.prize small{color:var(--muted)}
+.callout{border-left:4px solid var(--gold);background:#d8b45d12;border:1px solid #d8b45d55;border-left-width:4px;color:#f0e5c7;padding:13px 15px;border-radius:0 12px 12px 0;margin-top:13px}
+details{border:1px solid #304532;border-radius:12px;padding:12px 14px;background:#102017;margin-top:9px}summary{cursor:pointer;font-weight:700;color:var(--lime2)}
+.card a{color:var(--lime2)!important;border-color:#91c943!important}
+.source{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #304532;margin-top:14px}
+footer{border-top:1px solid #263329;background:#080f0a;color:#aeb9aa;padding:25px 20px;text-align:center;font-size:13px}footer a{color:var(--lime2)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.roles,.prizes{grid-template-columns:1fr}header{padding:16px 18px 48px}main{padding:28px 13px 55px}.card{padding:16px}nav{margin-bottom:45px}.navlinks{gap:12px}.navlinks a{font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-<nav><a href="index.html">← Les Shrekiens</a><div class="navlinks"><a href="reglement.html">Règlement</a><a href="carte-vehicule.html">Carte véhicule</a><a href="planning.html">Planning</a><a href="informations.html">Informations</a></div></nav>
-<div class="kicker">Course en Cours · Les Shrekiens</div>
-<h1>Règlement & organisation du concours</h1>
+<nav><a href="index.html">Les Shrekiens</a><div class="navlinks"><a href="index.html">Accueil</a><a href="reglement.html">Règlement</a><a href="carte-vehicule.html">Carte véhicule</a><a href="planning.html">Planning</a><a href="informations.html">Informations</a></div></nav>
+<div class="kicker">Course en Cours · Les Shrekiens · Saison 2026–2027</div>
+<h1>Règlement <span style="color:#91c943">&amp; carte mentale</span></h1>
 <p>La carte mentale du projet rassemble les règles d’équipe, les contraintes du stand, le matériel fourni, les prix, les épreuves et le déroulement du concours. Cette page reprend les informations visibles sur le document transmis.</p>
 </header>
 <main>
