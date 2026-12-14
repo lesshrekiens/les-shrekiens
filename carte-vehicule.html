@@ -6,130 +6,57 @@
 <meta name="theme-color" content="#183c2b">
 <title>Carte mentale — Véhicule · Les Shrekiens</title>
 <style>
-:root{--green:#315f3b;--deep:#173b29;--lime:#b9d69a;--cream:#f7f8f2;--ink:#1d2b21;--muted:#66746a;--line:#e1e8dd;--gold:#e5b64c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:radial-gradient(circle at 85% 10%,#668f54 0,transparent 32%),linear-gradient(125deg,#142f22,#315f3b 65%,#477b48);color:white;padding:22px max(20px,calc((100% - 1120px)/2)) 52px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:40px}nav a{color:white;text-decoration:none;font-weight:650}
-.navlinks{display:flex;gap:9px;flex-wrap:wrap}.navlinks a{border:1px solid #ffffff55;border-radius:99px;padding:7px 12px;font-size:13px}
-.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#cce5bd;font-weight:800}
-h1{font-size:clamp(30px,5.5vw,52px);line-height:1.05;max-width:780px;margin:12px 0}
-header p{max-width:720px;color:#e4eee0;margin:14px 0 0;font-size:16px}
-main{max-width:1120px;margin:28px auto;padding:0 20px 70px}
-.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:8px}
-.tag{background:#e8f0e2;color:#315f3b;padding:7px 12px;border-radius:99px;font-weight:750;font-size:12px}
-h2{font-size:24px;line-height:1.2;margin:0 0 8px}h3{font-size:17px;margin:0 0 10px}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #203b240b}
-.card.wide{grid-column:1/-1}
-.eyebrow{color:#58814e;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:7px}
-ul{padding-left:20px;margin:8px 0 0}li{margin:5px 0}
-.sub{color:var(--muted);font-size:13px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pill{background:#f0f4ed;border:1px solid #e0e9dc;border-radius:9px;padding:6px 10px;font-size:13px}
-.dims{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
-.dim{background:#f6f8f3;border:1px solid var(--line);border-radius:12px;padding:12px}
-.dim b{display:block;color:#315f3b;font-size:18px;margin-bottom:2px}
-.dim span{font-size:13px;color:var(--muted)}
-.callout{border-left:4px solid var(--gold);background:#fff9e9;padding:13px 15px;border-radius:0 12px 12px 0;margin-top:12px}
-footer{background:#172d20;color:#dce8d9;padding:25px 20px;text-align:center}footer a{color:#cce5bd}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}header{padding:20px 18px 40px}main{padding:0 13px 45px}.card{padding:16px}nav{margin-bottom:28px}}
+:root{--green:#315f3b;--deep:#173b29;--cream:#f7f8f2;--ink:#1d2b21;--muted:#66746a;--line:#e1e8dd}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#142f22,#315f3b 65%,#477b48);color:white;padding:16px max(14px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header b{font-size:17px}
+header a{color:#cce5bd;text-decoration:none;font-weight:650;border:1px solid #ffffff55;border-radius:99px;padding:6px 12px;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:14px 14px 40px}
+.tools{text-align:center;margin:10px 0 14px}
+button{padding:9px 14px;margin:3px;border:0;border-radius:8px;background:#17241b;color:white;cursor:pointer;font-weight:600}
+button:hover{background:#315f3b}
+.frame{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 20px #203b240a;min-height:200px}
+img{display:block;width:100%;height:auto;margin:auto}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+footer{background:#172d20;color:#dce8d9;padding:18px;text-align:center;font-size:13px}
+footer a{color:#cce5bd}
 </style>
 </head>
 <body>
 <header>
-<nav>
-  <a href="index.html">← Les Shrekiens</a>
-  <div class="navlinks">
-    <a href="reglement-carte.html">Règlement & carte</a>
-    <a href="carte-mentale.html">Carte mentale</a>
-    <a href="reglement.html">Règlement</a>
-    <a href="planning.html">Planning</a>
+  <b>Carte mentale — Véhicule</b>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="reglement-carte.html">Carte règlement</a>
+    <a href="carte-mentale.html">Autre carte</a>
+    <a href="index.html">Retour au site</a>
   </div>
-</nav>
-<div class="kicker">Course en Cours · Les Shrekiens · Ethan Peang</div>
-<h1>Carte mentale — Véhicule</h1>
-<p>Les contraintes et caractéristiques techniques du véhicule (2<sup>e</sup> carte mentale). Version organisée pour consultation rapide sur ordinateur et mobile.</p>
 </header>
-
 <main>
-<div class="intro">
-  <div>
-    <h2>Spécifications du véhicule</h2>
-    <div class="muted">Caractéristiques générales · Système de sécurité · Dimensions</div>
+  <div class="tools">
+    <button onclick="z=Math.min(3,z+.25);apply()">+ Zoom</button>
+    <button onclick="z=Math.max(.4,z-.25);apply()">− Zoom</button>
+    <button onclick="z=1;apply()">Réinitialiser</button>
   </div>
-  <span class="tag">2<sup>e</sup> carte mentale</span>
-</div>
-
-<div class="grid">
-
-<section class="card wide">
-  <div class="eyebrow">01 · Type & forme</div>
-  <h3>Caractéristiques générales</h3>
-  <ul>
-    <li><b>Type de véhicule</b> — Tout dispositif de mobilité au sol (voiture, bus, train, cycle…)</li>
-    <li><b>Roues</b> — 3 minimum</li>
-    <li><b>Carrosserie</b> — Forme libre, dans les dimensions limites</li>
-    <li><b>Sécurité des formes</b> — Ni coupant ni tranchant</li>
-    <li><b>Motorisation</b> — Un seul système complet (moteur + batterie), non modifié</li>
-    <li><b>Fixation du boîtier moteur</b> — Fixé au châssis · Véhicule soulevable sans mouvement du boîtier</li>
-    <li><b>Adhérence</b> — Ni adhérer ni laisser de traces sur le papier</li>
-    <li><b>Écran LCD</b> — Visible véhicule monté (contrôle du mode de course)</li>
-    <li><b>Fil d’antenne</b> — Dans son fourreau · Dépassement vertical au-dessus du véhicule</li>
-    <li><b>Montage du moteur</b> — Mode « propulsion »</li>
-    <li><b>Entrée d’air</b> — Au niveau du ventilateur du variateur (dessus du bloc moteur)</li>
-    <li><b>Bloc moteur</b> — Aucune modification · Interchangeable en course</li>
-  </ul>
-</section>
-
-<section class="card">
-  <div class="eyebrow">02 · Sécurité</div>
-  <h3>Système de sécurité</h3>
-  <ul>
-    <li><b>Attaches pour le fil guide</b> — 2 minimum</li>
-    <li><b>Passage du câble</b> — Le véhicule coulisse sur le câble · Rien ne bloque le câble</li>
-    <li><b>Forme des attaches</b> — Empêchent le câble de sortir en cas de mouvement vertical · Passage du fil sans le démonter</li>
-    <li><b>Projections</b> — Aucune projection de pièces (surtout des roues motrices)</li>
-    <li><b>Temps de montage / démontage</b> — Câble de guidage + propulsion + roues : <b>2 min max</b></li>
-  </ul>
-</section>
-
-<section class="card">
-  <div class="eyebrow">03 · Dimensions</div>
-  <h3>Limites dimensionnelles</h3>
-  <div class="dims">
-    <div class="dim"><b>350 mm</b><span>Longueur max.</span></div>
-    <div class="dim"><b>125 mm</b><span>Largeur max.</span></div>
-    <div class="dim"><b>150 mm</b><span>Hauteur max.</span></div>
-    <div class="dim"><b>1 mm</b><span>Garde au sol min.</span></div>
-    <div class="dim"><b>56–62 mm</b><span>Ø roues motrices</span></div>
-    <div class="dim"><b>Libre</b><span>Masse (motorisation comprise)</span></div>
+  <div class="frame">
+    <div id="loading" class="loading">Chargement de la carte mentale…</div>
+    <img id="im" alt="Carte mentale du véhicule — Course en Cours Les Shrekiens Ethan Peang" style="display:none">
   </div>
-  <p class="sub" style="margin-top:14px">Les roues avant ne doivent pas toucher les bords de la piste.</p>
-</section>
-
-<section class="card wide">
-  <div class="eyebrow">Document de référence</div>
-  <h3>Lien avec l’autre carte mentale</h3>
-  <p>Cette page reprend les informations de la <b>2<sup>e</sup> carte mentale</b> (véhicule). La première carte mentale (règlement, équipe, stand, prix, organisation) est disponible ici :</p>
-  <div class="pills" style="margin-top:12px">
-    <a class="pill" href="reglement-carte.html" style="text-decoration:none;color:#315f3b;font-weight:650">→ Règlement & carte mentale</a>
-    <a class="pill" href="carte-mentale.html" style="text-decoration:none;color:#315f3b;font-weight:650">→ Carte mentale (vue image)</a>
-  </div>
-  <div class="callout">
-    <b>Course en Cours · Les Shrekiens · Ethan Peang</b><br>
-    <span class="sub">Document technique de référence pour la conception du véhicule.</span>
-  </div>
-</section>
-
-</div>
+  <p class="note">Carte mentale originale · Caractéristiques générales · Système de sécurité · Dimensions · Course en Cours · Les Shrekiens · Ethan Peang</p>
 </main>
-
-<footer>
-  Les Shrekiens · Course en Cours ·
-  <a href="index.html">Accueil</a> ·
-  <a href="reglement.html">Règlement</a> ·
-  <a href="planning.html">Planning</a>
-</footer>
+<footer>Les Shrekiens · Course en Cours · <a href="index.html">Accueil</a> · <a href="reglement-carte.html">Règlement & carte</a></footer>
+<script>
+let z=1;
+const im=document.getElementById("im");
+const loading=document.getElementById("loading");
+function apply(){im.style.width=(100*z)+"%"}
+fetch("assets/carte-vehicule.b64")
+  .then(r=>r.text())
+  .then(b64=>{
+    im.src="data:image/png;base64,"+b64.trim();
+    im.onload=()=>{loading.style.display="none";im.style.display="block"};
+  })
+  .catch(()=>{loading.textContent="Impossible de charger l'image.";});
+</script>
 </body>
 </html>
