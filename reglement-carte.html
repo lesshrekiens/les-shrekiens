@@ -2,83 +2,67 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183c2b">
+<meta name="theme-color" content="#07100b">
 <title>Règlement & carte mentale — Les Shrekiens</title>
 <style>
 :root{--bg:#07100b;--panel:#0d1911;--lime:#91c943;--lime2:#b5df68;--cream:#f1f0e5;--muted:#a3afa0;--line:#26392a;--gold:#d8b45d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 18%,#20351a 0,transparent 34%),radial-gradient(ellipse at 92% 70%,#282719 0,transparent 27%),#07100b;color:var(--cream);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#91c94326 1.4px,transparent 1.4px);background-size:34px 34px;opacity:.5}
-header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#09120d 0%,#0b160eeb 100%);border-bottom:1px solid #263329;padding:18px max(22px,calc((100% - 1420px)/2)) 68px}
-header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #85b83b2c;border-radius:50%;pointer-events:none}
-header:before{width:560px;height:560px;left:-230px;top:75px;box-shadow:0 0 0 26px #85b83b08,0 0 0 54px #85b83b06}
-header:after{width:440px;height:440px;right:-170px;top:220px;border-style:dashed;border-color:#d8b45d55}
-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:1420px;margin:0 auto 62px;position:relative;z-index:2}
-nav>a:first-child{display:flex;align-items:center;gap:12px;color:var(--cream);font-family:Georgia,serif;font-size:23px;font-weight:800;line-height:1;text-decoration:none}
-nav>a:first-child:before{content:"S";display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:var(--lime);color:#09120d;font:bold 24px Georgia;box-shadow:0 0 28px #91c94330}
-.navlinks{display:flex;gap:clamp(9px,1.8vw,22px);align-items:center;flex-wrap:wrap}.navlinks a{color:#c1cbbd;text-decoration:none;font-weight:650;font-size:14px;transition:color .2s;border:0;border-radius:0;padding:0}.navlinks a:hover{color:var(--lime2)}
-.navlinks a:last-child{border:1px solid #ffffff35;border-radius:99px;padding:9px 16px}
-.kicker{text-transform:uppercase;letter-spacing:.23em;font-size:11px;color:var(--lime2);font-weight:850;text-align:center}
-header h1{font:clamp(42px,7vw,88px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.05em;text-transform:uppercase;text-align:center;max-width:1000px;margin:22px auto 15px;color:var(--cream)}
-header h1:after{content:"";display:inline-block;width:12px;height:12px;margin:0 0 7px 12px;border-radius:50%;background:var(--lime);box-shadow:0 0 22px #91c943}
-header p{max-width:780px;margin:0 auto;color:#aab5a8;font-size:clamp(15px,2vw,18px);text-align:center}
-main{max-width:1420px;margin:0 auto;padding:36px 24px 80px;position:relative}.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.tag{background:#91c94316;color:var(--lime2);border:1px solid #91c94355;padding:7px 13px;border-radius:99px;font-weight:750;font-size:12px}
-h2{font:clamp(25px,3vw,35px)/1.15 Georgia,serif;margin:0 0 8px;color:var(--cream)}h3{font:700 19px/1.25 Georgia,serif;margin:0 0 10px;color:var(--cream)}.muted,.sub{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.card{position:relative;background:linear-gradient(145deg,#102017f2,#0b160ff2);border:1px solid #314733;border-radius:20px;padding:21px;box-shadow:0 20px 60px #0005;overflow:hidden}.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#91c94308,transparent 38%,transparent 72%,#d8b45d08)}.card>*{position:relative}.card.wide{grid-column:1/-1}
-.eyebrow{color:var(--lime2);font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:850;margin-bottom:8px}
-ul{padding-left:20px;margin:9px 0 0}li{margin:5px 0;color:#dce5d8}li::marker{color:var(--lime)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{background:#91c94312;border:1px solid #91c94345;color:#d9e8ca;border-radius:9px;padding:7px 10px;font-size:13px}
-.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.role{background:#14251a;border:1px solid #304532;border-radius:12px;padding:11px 12px;color:#dce5d8}.role b{display:block;color:var(--lime2)}
-.prizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.prize{border:1px solid #304532;border-radius:12px;padding:12px;background:#142019;color:#e3e9df}.prize strong{display:block;margin-bottom:5px;color:var(--lime2)}.prize small{color:var(--muted)}
-.callout{border-left:4px solid var(--gold);background:#d8b45d12;border:1px solid #d8b45d55;border-left-width:4px;color:#f0e5c7;padding:13px 15px;border-radius:0 12px 12px 0;margin-top:13px}
-details{border:1px solid #304532;border-radius:12px;padding:12px 14px;background:#102017;margin-top:9px}summary{cursor:pointer;font-weight:700;color:var(--lime2)}
-.card a{color:var(--lime2)!important;border-color:#91c943!important}
-.source{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #304532;margin-top:14px}
-footer{border-top:1px solid #263329;background:#080f0a;color:#aeb9aa;padding:25px 20px;text-align:center;font-size:13px}footer a{color:var(--lime2)}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.roles,.prizes{grid-template-columns:1fr}header{padding:16px 18px 48px}main{padding:28px 13px 55px}.card{padding:16px}nav{margin-bottom:45px}.navlinks{gap:12px}.navlinks a{font-size:12px}}
-
-/* Animations */
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slowFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,-14px,0) rotate(2deg)}}
-@keyframes softGlow{0%,100%{box-shadow:0 0 18px #91c94322}50%{box-shadow:0 0 38px #91c94355}}
-@keyframes dotDrift{from{background-position:0 0}to{background-position:34px 34px}}
-header:before{animation:slowFloat 14s ease-in-out infinite}
-header:after{animation:slowFloat 18s ease-in-out infinite reverse}
-body:before{animation:dotDrift 32s linear infinite}
-nav{animation:fadeUp .65s ease both}
-.kicker{animation:fadeUp .7s .08s ease both}
-header h1{animation:fadeUp .8s .16s ease both}
-header p{animation:fadeUp .8s .25s ease both}
-header h1:after{animation:softGlow 3s ease-in-out infinite}
-.intro{animation:fadeUp .7s .28s ease both}
-.card{animation:fadeUp .7s ease both;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
-.card:nth-child(1){animation-delay:.06s}.card:nth-child(2){animation-delay:.12s}.card:nth-child(3){animation-delay:.18s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.30s}.card:nth-child(6){animation-delay:.36s}.card:nth-child(7){animation-delay:.42s}.card:nth-child(8){animation-delay:.48s}.card:nth-child(9){animation-delay:.54s}.card:nth-child(10){animation-delay:.60s}
-.card:hover{transform:translateY(-5px);border-color:#91c94399;box-shadow:0 24px 70px #0008,0 0 24px #91c94312}
-.navlinks a{transition:color .22s ease,text-shadow .22s ease,transform .22s ease}
-.navlinks a:hover{transform:translateY(-2px);text-shadow:0 0 14px #91c94388}
-.pill,.tag,.role,.prize,details{transition:transform .22s ease,border-color .22s ease,background .22s ease}
-.pill:hover,.role:hover,.prize:hover{transform:translateY(-3px);border-color:#91c94399;background:#1a3020}
-details[open]{border-color:#91c94399}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-.organisation-card{border-color:#496b37}.organisation-image{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;margin:18px auto 0;border-radius:16px;border:1px solid #496b37;box-shadow:0 18px 55px #0008;background:#09140d}.mindmap-open{display:inline-flex;margin-top:12px;padding:9px 15px;border-radius:99px;background:#91c943;color:#09120d!important;text-decoration:none!important;font-weight:800;transition:transform .2s,box-shadow .2s}.mindmap-open:hover{transform:translateY(-2px);box-shadow:0 0 22px #91c94355}@media(max-width:720px){.organisation-image{border-radius:10px}}\n</style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07100b;color:var(--cream);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(180deg,#09120d,#0b160e);border-bottom:1px solid #263329;padding:18px max(20px,calc((100% - 1200px)/2)) 50px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1200px;margin:0 auto 40px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font-family:Georgia,serif;font-size:20px;font-weight:800}
+.brand span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--lime);color:#09120d;font:bold 18px Georgia}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.navlinks a{color:#c1cbbd;text-decoration:none;font-weight:650;font-size:14px}
+.navlinks a:hover,.navlinks a.active{color:var(--lime2)}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--lime2);font-weight:800;text-align:center}
+header h1{font:clamp(36px,6vw,58px)/1.05 Georgia,serif;text-align:center;margin:18px auto 12px;max-width:900px}
+header h1 span{color:var(--lime)}
+header p{max-width:760px;margin:0 auto;color:#aab5a8;font-size:16px;text-align:center}
+main{max-width:1200px;margin:0 auto;padding:30px 20px 70px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:8px}
+.tag{background:#91c94316;color:var(--lime2);border:1px solid #91c94355;padding:7px 12px;border-radius:99px;font-weight:750;font-size:12px}
+h2{font:700 24px/1.2 Georgia,serif;margin:0 0 6px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{background:linear-gradient(145deg,#102017,#0b160f);border:1px solid #314733;border-radius:18px;padding:20px}
+.card.wide{grid-column:1/-1}
+.eyebrow{color:var(--lime2);font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:7px}
+h3{font-size:17px;margin:0 0 10px}ul{padding-left:20px;margin:8px 0 0}li{margin:5px 0;color:#dce5d8}li::marker{color:var(--lime)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pill{background:#91c94312;border:1px solid #91c94345;color:#d9e8ca;border-radius:9px;padding:6px 10px;font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.role{background:#142019;border:1px solid #304532;border-radius:12px;padding:11px 12px}.role b{display:block;color:var(--lime2)}
+.prizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.prize{border:1px solid #304532;border-radius:12px;padding:12px;background:#142019}.prize strong{display:block;margin-bottom:4px;color:var(--lime2)}.prize small{color:var(--muted)}
+.callout{border-left:4px solid var(--gold);background:#d8b45d12;border:1px solid #d8b45d44;border-left-width:4px;padding:12px 14px;border-radius:0 12px 12px 0;margin-top:12px;color:#f0e5c7}
+.btn{display:inline-flex;margin-top:12px;padding:9px 16px;border-radius:99px;background:var(--lime);color:#09120d;text-decoration:none;font-weight:800}
+.organisation-image{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;margin:16px auto 0;border-radius:14px;border:1px solid #496b37;background:#09140d}
+footer{border-top:1px solid #263329;background:#080f0a;color:#aeb9aa;padding:22px;text-align:center;font-size:13px}
+footer a{color:var(--lime2);text-decoration:none;margin:0 8px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.roles,.prizes{grid-template-columns:1fr}header{padding:16px 16px 40px}main{padding:20px 14px 50px}}
+</style>
 </head>
 <body>
 <header>
-<nav><a href="index.html">Les Shrekiens</a><div class="navlinks"><a href="index.html">Accueil</a><a href="reglement.html">Règlement</a><a href="carte-vehicule.html">Carte véhicule</a><a href="planning.html">Planning</a><a href="informations.html">Informations</a></div></nav>
-<div class="kicker">Course en Cours · Les Shrekiens · Saison 2026–2027</div>
-<h1>Règlement <span style="color:#91c943">&amp; carte mentale</span></h1>
-<p>La carte mentale du projet rassemble les règles d’équipe, les contraintes du stand, le matériel fourni, les prix, les épreuves et le déroulement du concours. Cette page reprend les informations visibles sur le document transmis.</p>
+<nav>
+  <a class="brand" href="index.html"><span>S</span> Les Shrekiens</a>
+  <div class="navlinks">
+    <a href="index.html">Accueil</a>
+    <a href="reglement.html">Règlement</a>
+    <a class="active" href="reglement-carte.html">Carte règlement</a>
+    <a href="carte-vehicule.html">Carte véhicule</a>
+    <a href="planning.html">Planning</a>
+    <a href="informations.html">Méthodes</a>
+  </div>
+</nav>
+<div class="kicker">Course en Cours · Les Shrekiens · 2026–2027</div>
+<h1>Règlement <span>& carte mentale</span></h1>
+<p>Les règles d’équipe, le stand, le matériel, les prix, les épreuves et l’organisation du concours, regroupés clairement.</p>
 </header>
 <main>
-<div class="intro"><div><h2>Les points essentiels</h2><div class="muted">Une version organisée et facile à consulter de la carte mentale.</div></div><span class="tag">Document de référence</span></div>
+<div class="intro"><div><h2>Les points essentiels</h2><div class="muted">Version organisée de la carte mentale</div></div><span class="tag">Document de référence</span></div>
 <div class="grid">
 <section class="card">
 <div class="eyebrow">01 · Équipe</div><h3>Rôles et organisation</h3>
-<p>Le document indique une équipe de <b>4 à 6 membres</b>, chacun ayant un rôle précis.</p>
+<p>Équipe de <b>4 à 6 membres</b>, chacun avec un rôle précis.</p>
 <div class="roles">
-<div class="role"><b>Chef d'équipe</b><span class="sub">Coordination de l'équipe</span></div>
+<div class="role"><b>Chef d'équipe</b></div>
 <div class="role"><b>Ingénieur conception</b></div>
 <div class="role"><b>Ingénieur systèmes numériques</b></div>
 <div class="role"><b>Ingénieur fabrication et essai</b></div>
@@ -89,75 +73,74 @@ details[open]{border-color:#91c94399}
 <section class="card">
 <div class="eyebrow">02 · Stand</div><h3>Caractéristiques générales</h3>
 <ul>
-<li>Largeur maximale : <b>2 m</b></li><li>Profondeur maximale : <b>1 m 50</b></li><li>Hauteur maximale : <b>2 m</b></li>
-<li>Dégu(i)sement, costume, tee-shirt.</li>
-<li>Utiliser des matériaux économiques, recyclés et à faible impact environnemental.</li>
-<li>Afficher les logos officiels des partenaires de l'association Course en Cours sur le stand.</li>
-<li>Afficher le nom de l'établissement, du centre de ressources et de son académie.</li>
-<li>Promouvoir les partenaires et sponsors de l'équipe.</li><li>Soigner l'originalité et la créativité du stand.</li>
+<li>Largeur max. : <b>2 m</b></li>
+<li>Profondeur max. : <b>1 m 50</b></li>
+<li>Hauteur max. : <b>2 m</b></li>
+<li>Matériaux économiques / recyclés</li>
+<li>Logos officiels + nom de l’établissement</li>
+<li>Originalité et créativité du stand</li>
 </ul>
-<p class="sub">Les logos officiels sont indiqués comme téléchargeables depuis le site internet.</p>
 </section>
 <section class="card wide">
-<div class="eyebrow">03 · Matériel fourni</div><h3>Nouveau système de propulsion avec nouvelle génération de moteur</h3>
-<p>Le document indique que ce matériel permet :</p>
+<div class="eyebrow">03 · Matériel fourni</div><h3>Nouveau système de propulsion</h3>
 <ul>
-<li>D'acquérir en temps réel les informations provenant des capteurs intégrés au moteur.</li>
-<li>D'envoyer des commandes de pilotage au système de propulsion.</li>
-<li>De développer des applications embarquées innovantes dans le cadre de l'épreuve « application numérique et programmation ».</li>
+<li>Infos en temps réel des capteurs du moteur</li>
+<li>Commandes de pilotage</li>
+<li>Applications embarquées (épreuve numérique)</li>
 </ul>
 </section>
 <section class="card wide">
 <div class="eyebrow">04 · Trophées et prix</div><h3>Prix et distinctions</h3>
 <div class="prizes">
-<div class="prize"><strong>Grand prix des collèges et des lycées</strong><small>Prix 1er, 2e et 3e « Classement général » (collège et lycée), ainsi que des prix d'ingénierie mécanique, de numérique et programmation, et de communication et identité du projet (collège et lycée).</small></div>
-<div class="prize"><strong>Prix des Centres de Ressources</strong><small>Prix GEU mentionné sur la carte mentale.</small></div>
-<div class="prize"><strong>Trophées du grand prix</strong><small>« Coup de cœur du jury » (collège et lycée), « Elles Bougent » (collège et lycée), et « design du véhicule ».</small></div>
-<div class="prize"><strong>Épreuves spéciales</strong><small>« Conception collaborative » (1er prix) et trophée « KO ».</small></div>
+<div class="prize"><strong>Grand prix collèges & lycées</strong><small>Classement général + prix d’ingénierie, numérique, communication</small></div>
+<div class="prize"><strong>Prix des Centres de Ressources</strong><small>Prix GEU</small></div>
+<div class="prize"><strong>Trophées du grand prix</strong><small>Coup de cœur, Elles Bougent, design du véhicule</small></div>
+<div class="prize"><strong>Épreuves spéciales</strong><small>Conception collaborative + trophée KO</small></div>
 </div>
 </section>
 <section class="card">
-<div class="eyebrow">05 · Présentation orale</div><h3>Règles de présentation</h3>
+<div class="eyebrow">05 · Présentation orale</div><h3>Règles</h3>
 <ul>
-<li>8 minutes de présentation maximum, dont 1 minute en anglais.</li>
-<li>La présentation se fait devant un jury constitué de professeurs, de partenaires et d'organisateurs.</li>
-<li>Tous les membres de l'équipe doivent parler.</li>
-<li>Il faut parler du développement durable.</li>
-<li>Présenter la conception mécanique, la créativité technique et l'ingénierie de fabrication.</li>
+<li>8 minutes max (dont 1 min en anglais)</li>
+<li>Tous les membres parlent</li>
+<li>Parler du développement durable</li>
+<li>Présenter conception, créativité et fabrication</li>
 </ul>
 </section>
 <section class="card">
-<div class="eyebrow">06 · Attribution des points</div><h3>Les critères indiqués</h3>
+<div class="eyebrow">06 · Points</div><h3>Critères</h3>
 <ul>
-<li>Matériaux pour le véhicule : <b>5 points</b>.</li>
-<li>Économie circulaire et gestion des ressources : <b>5 points</b>.</li>
-<li>Empreinte carbone du véhicule : <b>5 points</b>.</li>
-<li>Sensibilisation et communication : <b>5 points</b>.</li>
+<li>Matériaux véhicule : <b>5 pts</b></li>
+<li>Économie circulaire : <b>5 pts</b></li>
+<li>Empreinte carbone : <b>5 pts</b></li>
+<li>Sensibilisation / communication : <b>5 pts</b></li>
 </ul>
-<div class="callout"><b>Total des critères listés : 20 points.</b><br><span class="sub">Addition des quatre catégories visibles sur la carte mentale.</span></div>
+<div class="callout"><b>Total : 20 points</b></div>
 </section>
 <section class="card">
-<div class="eyebrow">07 · Épreuves</div><h3>Les différentes épreuves</h3>
-<div class="pills"><span class="pill">Épreuve de stand</span><span class="pill">Épreuve de soutenance</span><span class="pill">Épreuve numérique</span><span class="pill">Épreuve design</span><span class="pill">Épreuve sur piste</span><span class="pill">Épreuve de conception collaborative</span></div>
+<div class="eyebrow">07 · Épreuves</div><h3>Les épreuves</h3>
+<div class="pills">
+<span class="pill">Stand</span><span class="pill">Soutenance</span><span class="pill">Numérique</span>
+<span class="pill">Design</span><span class="pill">Piste</span><span class="pill">Conception collaborative</span>
+</div>
 </section>
 <section class="card">
 <div class="eyebrow">08 · Véhicule</div><h3>Conception du véhicule</h3>
-<p>La carte mentale renvoie à la <b>2e carte mentale</b> pour les informations détaillées sur le véhicule.</p>
-<p style="margin-top:12px"><a href="carte-vehicule.html" style="color:#315f3b;font-weight:700;text-decoration:none;border-bottom:2px solid #b9d69a">→ Voir la carte mentale du véhicule (caractéristiques, sécurité, dimensions)</a></p>
-</section>
-<section class="card wide organisation-card">
-<div class="eyebrow">09 · Organisation du concours</div>
-<h3>La carte mentale du projet</h3>
-<p class="muted">Retrouve les grandes branches du règlement et l'organisation du concours dans cette carte mentale.</p>
-<a class="mindmap-open" href="assets/organisation-shrekiens.svg" target="_blank" rel="noopener">Agrandir la carte mentale ↗</a>
-<img class="organisation-image" src="assets/organisation-shrekiens.svg" alt="Carte mentale illustrée du projet Course en Cours des Shrekiens : équipe, stand, matériel fourni, prix, présentation orale, épreuves et organisation du concours">
+<p>Les détails techniques (dimensions, sécurité, motorisation…) sont dans la 2e carte mentale.</p>
+<a class="btn" href="carte-vehicule.html">Voir la carte véhicule →</a>
 </section>
 <section class="card wide">
-<div class="eyebrow">Document fourni</div><h3>Carte mentale d'origine</h3>
-<p class="muted">La carte originale est conservée ci-dessous pour pouvoir vérifier les branches et les formulations du document.</p>
-<p class="sub">Les informations de la carte ont été réorganisées en rubriques pour être plus lisibles sur ordinateur et mobile.</p>
+<div class="eyebrow">09 · Organisation</div><h3>Carte mentale du projet</h3>
+<p class="muted">Les grandes branches du règlement et de l’organisation.</p>
+<img class="organisation-image" src="assets/organisation-shrekiens.svg" alt="Carte mentale organisation du projet Les Shrekiens">
 </section>
 </div>
 </main>
-<footer>Les Shrekiens · Course en Cours · <a href="index.html">Retour au site</a> · <a href="carte-vehicule.html">Carte véhicule</a> · <a href="planning.html">Voir le planning</a></footer>
-</body></html>
+<footer>
+  <a href="index.html">Accueil</a>
+  <a href="carte-vehicule.html">Carte véhicule</a>
+  <a href="planning.html">Planning</a>
+  <a href="informations.html">Méthodes</a>
+</footer>
+</body>
+</html>
