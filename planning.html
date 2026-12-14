@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning 2026-2027 — Les Shrekiens</title>
+<style>
+:root{--green:#4c7c45;--dark:#17251b;--cream:#f7f8f2;--line:#dce4d9;--blue:#8fc0d6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#183c2b,#477b48);color:white;padding:28px max(20px,calc((100% - 1180px)/2)) 32px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:32px}nav a{color:white;text-decoration:none;font-weight:650}nav .back{border:1px solid #ffffff80;border-radius:999px;padding:8px 14px}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#c7e5c4;font-weight:700}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:10px 0}header p{max-width:680px;color:#e0eee0;margin:12px 0 0}
+main{max-width:1180px;margin:28px auto;padding:0 20px 60px}.intro{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:22px;margin:0 0 5px}.muted{color:#66746a}.pill{background:#e5eee1;color:#315d35;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #203b2410;margin-top:18px}
+.tablewrap{overflow-x:auto}.months{display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));min-width:790px;margin:4px 0 10px 260px;color:#627064;font-size:12px;text-align:center}
+.task{display:grid;grid-template-columns:260px minmax(790px,1fr);align-items:center;min-height:37px;border-top:1px solid #edf0eb}
+.taskname{font-size:13px;padding:7px 12px 7px 0}.track{height:36px;position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(8.333% - 1px),#e8ede7 calc(8.333% - 1px),#e8ede7 8.333%)}
+.bar{position:absolute;top:10px;height:16px;min-width:5px;border-radius:4px;background:var(--blue);border:1px solid #527f95;box-shadow:0 1px 2px #00000012}
+.taskdate{display:block;color:#879188;font-size:11px;margin-top:1px}
+.milestone{background:#f1d8e9;border-color:#b56b99;width:7px!important}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:#66746a;font-size:12px;margin:14px 0 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--blue);margin-right:6px}.dot.pink{background:#d89ac0}
+.note{font-size:13px;color:#647167;margin-top:12px}
+@media(max-width:650px){main{padding:0 12px 40px}.card{padding:14px}.task{grid-template-columns:190px minmax(790px,1fr)}.months{margin-left:190px}header{padding:22px 18px 26px}}
+</style>
+</head>
+<body>
+<header><nav><a href="index.html">← Les Shrekiens</a><a class="back" href="index.html">Retour au site</a></nav><div class="kicker">Les Shrekiens · Saison 2026–2027</div><h1>Notre planning</h1><p>Le calendrier du projet, de la rentrée en 3e jusqu’à la finale académique. Retrouvez les grandes étapes et leur période de réalisation.</p></header>
+<main><div class="intro"><div><h2>Diagramme de Gantt</h2><div class="muted">Septembre 2026 – août 2027</div></div><span class="pill">Objectif : finale académique · 14 mai 2027</span></div>
+<section class="card"><div class="tablewrap"><div class="months" id="months"></div><div id="tasks"></div></div><div class="legend"><span><i class="dot"></i>Durée d’une tâche</span><span><i class="dot pink"></i>Jalon / événement</span></div><p class="note">Les barres représentent les dates de début et de fin indiquées dans le planning fourni. Faites défiler horizontalement sur mobile pour parcourir les mois.</p></section>
+</main>
+<script>
+const months=['sept. 2026','oct.','nov.','déc.','janv. 2027','févr.','mars','avr.','mai','juin','juil.','août'];
+document.getElementById('months').innerHTML=months.map(x=>'<div>'+x+'</div>').join('');
+const rows=[
+['Rentrée en 3ème','2026-09-07','2026-09-07','m'],
+['Présentation du projet','2026-09-11','2026-09-11','m'],
+['Répartition des rôles','2026-09-14','2026-09-14','m'],
+["Nom d’équipe, logo",'2026-09-14','2026-09-21'],
+["Fiche d’identité, mail, web",'2026-09-18','2026-10-02'],
+['Site web présentation','2026-09-25','2026-10-02'],
+['Planche de tendance','2026-09-25','2026-10-09'],
+['Synthèses projet','2026-10-12','2026-10-16'],
+['Planification','2026-11-02','2026-11-09'],
+['Gestion de la planification','2026-11-13','2026-11-16'],
+['Choix du modèle','2026-11-20','2026-11-23'],
+['Dessin 2D de la voiture','2026-11-20','2026-11-23'],
+['Découverte du logiciel','2026-11-30','2026-11-30','m'],
+['Modélisation du véhicule','2026-12-04','2026-12-14'],
+['Recherche innovation','2026-12-04','2026-12-07'],
+["Conception d’un …",'2026-12-04','2026-12-11'],
+['Développement de …','2026-12-14','2026-12-14','m'],
+['Recherche de sponsors','2026-12-14','2027-01-08'],
+['Rédaction du cahier …','2027-01-11','2027-01-15'],
+['Bilan financier','2027-01-11','2027-01-15'],
+["Préparation de l’orale",'2027-01-18','2027-01-25'],
+['Diaporama de présentation','2027-02-22','2027-02-26'],
+['Fabrication de la voiture','2027-03-01','2027-03-12'],
+['Contrôle de fabrication','2027-03-15','2027-03-19'],
+['Conception du stand','2027-03-22','2027-03-26'],
+['Modélisation du stand','2027-03-29','2027-04-19'],
+['Portfolio (dossier)','2027-04-23','2027-05-03'],
+['Finale académique','2027-05-14','2027-05-14','m'],
+['Suivi de séance','2026-09-11','2027-05-10']
+];
+const start=new Date('2026-09-01T00:00:00'), end=new Date('2027-09-01T00:00:00'), span=end-start;
+const pct=d=>(new Date(d+'T00:00:00')-start)/span*100;
+document.getElementById('tasks').innerHTML=rows.map(([name,a,b,type])=>{
+const left=pct(a), width=Math.max(type==='m'?0.55:0.7,pct(b)-left);
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR');
+return '<div class="task"><div class="taskname">'+name+'<span class="taskdate">'+fmt(a)+(a===b?'':' → '+fmt(b))+'</span></div><div class="track"><span class="bar '+(type==='m'?'milestone':'')+'" style="left:'+left+'%;width:'+width+'%"></span></div></div>';
+}).join('');
+</script>
+</body></html>
