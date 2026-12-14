@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bienvenue chez Les Shrekiens</title>
+<meta name="description" content="Carte de bienvenue — Les Shrekiens, club de course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--green:#9acb55;--gold:#d6b063;--ink:#f3f0e7;--muted:#aab3a5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:34px 18px;background:radial-gradient(ellipse at 18% 12%,#253b27 0,transparent 38%),radial-gradient(ellipse at 88% 90%,#3b3020 0,transparent 32%),#080e0b;color:var(--ink);font-family:Manrope,Arial,sans-serif}
+.card{width:min(960px,100%);position:relative;overflow:hidden;border:1px solid #526044;border-radius:30px;background:linear-gradient(145deg,rgba(23,35,27,.97),rgba(10,17,13,.98));box-shadow:0 28px 90px #0009;padding:clamp(28px,6vw,66px);text-align:center}
+.card:before,.card:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #9acb552b;border-radius:50%;pointer-events:none}.card:before{top:-170px;left:-120px;box-shadow:0 0 0 22px #9acb5508,0 0 0 48px #9acb5505}.card:after{bottom:-190px;right:-110px;box-shadow:0 0 0 22px #d6b06308,0 0 0 48px #d6b06305}
+.logo{width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 10px 24px #0009);margin-bottom:20px}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--green)}
+h1{font:800 clamp(42px,8vw,76px)/.98 Fraunces,Georgia,serif;letter-spacing:-.045em;margin:15px 0 12px}
+h1 span{color:var(--green)}.intro{font-size:clamp(15px,2.4vw,19px);color:var(--muted);max-width:590px;margin:0 auto;line-height:1.7}
+.rule{width:74px;height:3px;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:8px;margin:28px auto}
+.scan{display:grid;grid-template-columns:1fr;justify-items:center;gap:12px;margin:0 auto 24px}
+.qrframe{background:#fff;padding:13px;border-radius:18px;box-shadow:0 12px 40px #0008;width:min(300px,72vw)}
+.qr{display:block;width:100%;height:auto;image-rendering:pixelated}
+.scan strong{font-size:15px}.scan small{color:var(--muted);font-size:12px}
+.contact{display:inline-flex;align-items:center;gap:10px;border:1px solid #45543d;border-radius:999px;padding:12px 19px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
+.contact:hover{border-color:var(--green);transform:translateY(-2px);background:#9acb5510}
+.footer{margin-top:30px;color:#778477;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media(min-width:700px){.scan{grid-template-columns:300px auto;align-items:center;max-width:650px;text-align:left}.scan .scantext{max-width:230px}.scan strong{font-size:18px}}
+@media print{body{background:#fff;padding:0}.card{box-shadow:none;border:2px solid #526044;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="https://raw.githubusercontent.com/lesshrekiens/les-shrekiens/main/assets/6cba497a2bc1235c9070a9084d8927eb.webp" alt="Logo des Shrekiens">
+<div class="kicker">Club de course · Les Shrekiens</div>
+<h1>Bienvenue<br><span>chez nous !</span></h1>
+<p class="intro">Ravis de vous accueillir dans notre aventure ! Découvrez notre projet, notre équipe et nos avancées en scannant le QR code.</p>
+<div class="rule"></div>
+<section class="scan" aria-label="Accès au site des Shrekiens">
+<div class="qrframe"><img class="qr" src="data:image/png;base64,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" alt="QR code vers le site des Shrekiens"></div>
+<div class="scantext"><strong>Scannez pour découvrir notre site</strong><br><small>Tout notre projet est à portée de téléphone.</small></div>
+</section>
+<a class="contact" href="mailto:lesshrekiens@gmail.com">✉ &nbsp; lesshrekiens@gmail.com</a>
+<div class="footer">Même à trois, on peut réaliser de grandes choses.</div>
+</main>
+</body></html>
