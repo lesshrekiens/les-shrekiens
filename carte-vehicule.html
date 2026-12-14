@@ -15,9 +15,10 @@ main{max-width:1200px;margin:0 auto;padding:14px 14px 40px}
 .tools{text-align:center;margin:10px 0 14px}
 button{padding:9px 14px;margin:3px;border:0;border-radius:8px;background:#17241b;color:white;cursor:pointer;font-weight:600}
 button:hover{background:#315f3b}
-.frame{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 20px #203b240a}
+.frame{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 20px #203b240a;min-height:300px}
 img{display:block;width:100%;height:auto;margin:auto}
 .note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.error{color:#a33;text-align:center;padding:20px}
 footer{background:#172d20;color:#dce8d9;padding:18px;text-align:center;font-size:13px}
 footer a{color:#cce5bd}
 </style>
@@ -38,7 +39,9 @@ footer a{color:#cce5bd}
     <button onclick="z=1;apply()">Réinitialiser</button>
   </div>
   <div class="frame">
-    <img id="im" alt="Carte mentale du véhicule — Course en Cours Les Shrekiens Ethan Peang" src="assets/Carte%20mentale%20Voiture.png">
+    <img id="im" alt="Carte mentale du véhicule — Course en Cours Les Shrekiens Ethan Peang"
+         src="https://raw.githubusercontent.com/lesshrekiens/les-shrekiens/main/assets/Carte%20mentale%20Voiture.png"
+         onerror="this.onerror=null; this.src='assets/Carte%20mentale%20Voiture.png';">
   </div>
   <p class="note">Carte mentale originale · Caractéristiques générales · Système de sécurité · Dimensions · Course en Cours · Les Shrekiens · Ethan Peang</p>
 </main>
@@ -47,6 +50,8 @@ footer a{color:#cce5bd}
 let z=1;
 const im=document.getElementById("im");
 function apply(){im.style.width=(100*z)+"%"}
+im.onload = function(){ console.log("Image chargée", im.naturalWidth, im.naturalHeight); };
+im.onerror = function(){ console.error("Erreur de chargement de l'image"); };
 </script>
 </body>
 </html>
