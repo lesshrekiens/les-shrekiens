@@ -37,6 +37,31 @@ details{border:1px solid #304532;border-radius:12px;padding:12px 14px;background
 .source{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #304532;margin-top:14px}
 footer{border-top:1px solid #263329;background:#080f0a;color:#aeb9aa;padding:25px 20px;text-align:center;font-size:13px}footer a{color:var(--lime2)}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.roles,.prizes{grid-template-columns:1fr}header{padding:16px 18px 48px}main{padding:28px 13px 55px}.card{padding:16px}nav{margin-bottom:45px}.navlinks{gap:12px}.navlinks a{font-size:12px}}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slowFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,-14px,0) rotate(2deg)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 18px #91c94322}50%{box-shadow:0 0 38px #91c94355}}
+@keyframes dotDrift{from{background-position:0 0}to{background-position:34px 34px}}
+header:before{animation:slowFloat 14s ease-in-out infinite}
+header:after{animation:slowFloat 18s ease-in-out infinite reverse}
+body:before{animation:dotDrift 32s linear infinite}
+nav{animation:fadeUp .65s ease both}
+.kicker{animation:fadeUp .7s .08s ease both}
+header h1{animation:fadeUp .8s .16s ease both}
+header p{animation:fadeUp .8s .25s ease both}
+header h1:after{animation:softGlow 3s ease-in-out infinite}
+.intro{animation:fadeUp .7s .28s ease both}
+.card{animation:fadeUp .7s ease both;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:nth-child(1){animation-delay:.06s}.card:nth-child(2){animation-delay:.12s}.card:nth-child(3){animation-delay:.18s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.30s}.card:nth-child(6){animation-delay:.36s}.card:nth-child(7){animation-delay:.42s}.card:nth-child(8){animation-delay:.48s}.card:nth-child(9){animation-delay:.54s}.card:nth-child(10){animation-delay:.60s}
+.card:hover{transform:translateY(-5px);border-color:#91c94399;box-shadow:0 24px 70px #0008,0 0 24px #91c94312}
+.navlinks a{transition:color .22s ease,text-shadow .22s ease,transform .22s ease}
+.navlinks a:hover{transform:translateY(-2px);text-shadow:0 0 14px #91c94388}
+.pill,.tag,.role,.prize,details{transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.pill:hover,.role:hover,.prize:hover{transform:translateY(-3px);border-color:#91c94399;background:#1a3020}
+details[open]{border-color:#91c94399}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
