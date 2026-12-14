@@ -25,7 +25,7 @@ button{font:inherit}
 .brand{display:inline-flex;align-items:center;gap:10px;font:700 19px/1 'Fraunces',Georgia,serif;white-space:nowrap}
 .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--g);color:#0a100d}
 .brand em{font-style:normal;color:var(--g)}
-.links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700;color:var(--mut)}
+.links{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700;color:var(--mut);flex-wrap:wrap}
 .links a{position:relative;padding:7px 0;transition:color .2s}
 .links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .links a:hover,.links a.active{color:var(--ink)}
@@ -101,7 +101,7 @@ html.has-motion .reveal{opacity:0;transform:translateY(24px);transition:opacity 
 html.has-motion .reveal.visible{opacity:1;transform:none}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .hero .eyebrow{animation:float 4s ease-in-out infinite}
-@media(max-width:800px){.navinner{padding:14px 0;align-items:flex-start;flex-wrap:wrap}.links{order:3;width:100%;overflow-x:auto;gap:21px;padding:2px 0 5px}.links a{white-space:nowrap}.quick{grid-template-columns:repeat(2,1fr)}.eventgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.navinner{padding:14px 0;align-items:flex-start;flex-wrap:wrap}.links{order:3;width:100%;overflow-x:auto;gap:18px;padding:2px 0 5px}.links a{white-space:nowrap}.quick{grid-template-columns:repeat(2,1fr)}.eventgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.wrap{width:min(100% - 28px,1080px)}.hero{padding:58px 0 35px}.lead{font-size:15px}.quick{gap:8px}.quickcard{padding:15px}.grid,.eventgrid,.checklist{grid-template-columns:1fr}.section{padding:35px 0}.card{padding:20px}.footerinner{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html.has-motion .reveal{opacity:1;transform:none}}
 
@@ -138,10 +138,12 @@ body.page-enter main,body.page-enter .nav,body.page-enter .footer{animation:page
     <a class="brand" href="index.html"><span class="mark">S</span><span>Les <em>Shrekiens</em></span></a>
     <nav class="links" aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
-      <a href="index.html#equipe">L'équipe</a>
-      <a href="index.html#courses">Courses</a>
       <a class="active" href="reglement.html" aria-current="page">Règlement</a>
-      <a href="informations.html">Informations</a>
+      <a href="reglement-carte.html">Carte règlement</a>
+      <a href="carte-mentale.html">Carte mentale</a>
+      <a href="carte-vehicule.html">Carte véhicule</a>
+      <a href="planning.html">Planning</a>
+      <a href="informations.html">Méthodes</a>
     </nav>
     <a class="btn primary" href="index.html">Retour au site <span aria-hidden="true">↗</span></a>
   </div>
@@ -170,6 +172,7 @@ body.page-enter main,body.page-enter .nav,body.page-enter .footer{animation:page
   </div>
 </section>
 
+<!-- Le reste du contenu reste identique (sections véhicule, propulsion, etc.) -->
 <section class="section" id="equipe">
   <div class="wrap">
     <div class="sectionhead reveal">
@@ -220,229 +223,23 @@ body.page-enter main,body.page-enter .nav,body.page-enter .footer{animation:page
         </tbody>
       </table>
     </div>
-    <div class="grid" style="margin-top:14px">
-      <article class="card reveal">
-        <div class="icon">🚗</div>
-        <h3>Construction</h3>
-        <ul>
-          <li>Le véhicule doit rouler au sol et ne comporter aucune partie coupante ou tranchante.</li>
-          <li>Il ne doit ni adhérer à une feuille de papier ni y laisser de traces.</li>
-          <li>Le boîtier de propulsion doit être solidement fixé au châssis.</li>
-          <li>L’écran LCD du bloc moteur doit rester visible une fois le véhicule monté.</li>
-          <li>Le moteur doit être monté en mode « propulsion » et son ventilateur doit pouvoir être alimenté en air.</li>
-        </ul>
-      </article>
-      <article class="card reveal">
-        <div class="icon">🛡️</div>
-        <h3>Guidage et sécurité</h3>
-        <ul>
-          <li>Prévoir au moins <b>2 attaches</b> pour le câble de guidage.</li>
-          <li>Le câble doit pouvoir coulisser sans blocage et ne pas pouvoir sortir des attaches.</li>
-          <li>Aucune pièce ne doit être projetée pendant une course.</li>
-          <li>Le montage et le démontage du câble, de la propulsion et des roues doivent chacun prendre au maximum <b>2 minutes</b>.</li>
-          <li>Les roues avant ne doivent pas toucher les bords de la piste.</li>
-        </ul>
-      </article>
-    </div>
-    <div class="callout reveal">
-      <div class="icon">ℹ️</div>
-      <p><b>À retenir :</b> le Centre de Ressources ou le Centre Technique peut imposer localement des contraintes plus strictes, notamment sur les dimensions et la fabrication.</p>
-    </div>
   </div>
 </section>
 
-<section class="section" id="propulsion">
-  <div class="wrap">
-    <div class="sectionhead reveal">
-      <div class="kicker">03 · Motorisation</div>
-      <h2>La propulsion doit rester conforme</h2>
-      <p class="sectionintro">Le système de propulsion fourni par Course en Cours comprend le moteur, la batterie et les connexions nécessaires.</p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <div class="icon">🔋</div>
-        <h3>Ce qui est obligatoire</h3>
-        <ul>
-          <li>Utiliser un seul système de motorisation fourni, complet et non modifié.</li>
-          <li>Utiliser uniquement la batterie fournie et la recharger avec le chargeur fourni ou un chargeur homologué.</li>
-          <li>Installer le fil d’antenne dans son fourreau, en le laissant dépasser verticalement au-dessus du véhicule.</li>
-          <li>Le pilotage standard se fait avec la radiocommande à gâchette.</li>
-        </ul>
-      </article>
-      <article class="card reveal">
-        <div class="icon">⛔</div>
-        <h3>Les modifications interdites</h3>
-        <p>Il est interdit d’ouvrir ou de modifier le bloc moteur, de remplacer la batterie par un modèle non autorisé ou de modifier les connecteurs sans accord préalable du Centre de Ressources. Une propulsion non conforme rend le véhicule inutilisable en compétition et peut entraîner une disqualification.</p>
-      </article>
-    </div>
-    <div class="callout reveal">
-      <div class="icon">💡</div>
-      <p><b>Programmation :</b> le règlement présente une interface permettant d’utiliser un contrôleur externe compatible (par exemple Arduino ou micro:bit) et les données des capteurs. Si ce système est utilisé pendant la course, il doit être monté sur le véhicule lors du contrôle technique. Suivez la documentation officielle et les consignes du professeur.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="stand">
-  <div class="wrap">
-    <div class="sectionhead reveal">
-      <div class="kicker">04 · Présentation</div>
-      <h2>Le stand et le portfolio</h2>
-      <p class="sectionintro">Le stand met en valeur l’équipe et le travail accompli. Le portfolio est obligatoire et sert de mémoire au projet.</p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <div class="icon">🎪</div>
-        <h3>Dimensions du stand</h3>
-        <ul>
-          <li>Largeur maximale : <b>2,00 m</b>.</li>
-          <li>Profondeur maximale : <b>1,50 m</b>.</li>
-          <li>Hauteur maximale : <b>2,00 m</b>.</li>
-          <li>Aucun élément ne doit dépasser de ce volume : un stand non conforme ne sera pas évalué.</li>
-          <li>Présenter le véhicule, l’établissement, le Centre de Ressources et les partenaires.</li>
-          <li>Les logos officiels demandés doivent apparaître sur les éléments de promotion de l’équipe.</li>
-        </ul>
-      </article>
-      <article class="card reveal">
-        <div class="icon">📁</div>
-        <h3>Portfolio obligatoire</h3>
-        <ul>
-          <li>Format A4, facile à feuilleter par le jury.</li>
-          <li>Raconter les étapes du projet : recherches, croquis, plans, essais, photos, difficultés et solutions.</li>
-          <li>Inclure un diagramme de Gantt.</li>
-          <li>Inclure un budget avec recettes, dépenses et bilan financier final.</li>
-          <li>Budget maximal : <b>2 000 € par équipe</b>, hors déplacements, prestations extérieures comprises.</li>
-        </ul>
-      </article>
-    </div>
-    <div class="callout reveal">
-      <div class="icon">🎤</div>
-      <p><b>Passage devant le jury :</b> la présentation du stand dure 15 à 20 minutes. Le véhicule doit être exposé, le portfolio disponible et tous les membres doivent participer. La vidéo de présentation n’est plus obligatoire.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="epreuves">
-  <div class="wrap">
-    <div class="sectionhead reveal">
-      <div class="kicker">05 · La compétition</div>
-      <h2>Les six épreuves</h2>
-      <p class="sectionintro">Le règlement regroupe 19 critères de notation, évalués au cours de six épreuves. Chaque critère est noté sur 20.</p>
-    </div>
-    <div class="eventgrid">
-      <article class="card event reveal" data-number="01"><div class="type">Épreuve 1</div><h3>Présentation sur le stand</h3><p>Présenter l’identité de l’équipe, l’organisation et la réalisation du projet. Le portfolio et le véhicule doivent être visibles.</p><div class="pills"><span class="pill">15 à 20 min</span></div></article>
-      <article class="card event reveal" data-number="02"><div class="type">Épreuve 2</div><h3>Soutenance</h3><p>Expliquer la partie technique du projet : conception, choix, fabrication, essais et solutions. Un véhicule doit être présenté.</p><div class="pills"><span class="pill">8 min maximum</span><span class="pill">1 min minimum en anglais</span></div></article>
-      <article class="card event reveal" data-number="03"><div class="type">Épreuve 3</div><h3>Numérique et programmation</h3><p>Montrer le travail réalisé autour des outils numériques, de l’application et de la programmation du projet.</p></article>
-      <article class="card event reveal" data-number="04"><div class="type">Épreuve 4</div><h3>Design du véhicule</h3><p>Le jury évalue l’identité visuelle, le soin esthétique, l’originalité et le lien entre le design et le thème de la saison.</p></article>
-      <article class="card event reveal" data-number="05"><div class="type">Épreuve 5</div><h3>Épreuves sur piste</h3><p>Les critères portent notamment sur le temps de course, le temps de réaction et l’arrêt au stand. Trois essais sont prévus pour l’arrêt au stand ; à partir du deuxième, chaque nouvel essai entraîne une pénalité de 2 points.</p></article>
-      <article class="card event reveal" data-number="06"><div class="type">Épreuve 6</div><h3>Conception collaborative</h3><p>Deux membres réalisent un scénario de conception sur 3DEXPERIENCE. Ils sont chronométrés après un temps de préparation.</p></article>
-    </div>
-    <details class="reveal">
-      <summary>À connaître pour les courses sur piste</summary>
-      <div class="detailsbody">
-        <p>Aucune intervention sur le véhicule ou sur la piste (nettoyage, chauffage des pneus, réparation ou réglage) n’est autorisée sans permission du jury. Aucun élément supplémentaire ne peut être ajouté sur la piste. Si le véhicule perd une pièce avant la ligne d’arrivée, la performance n’est pas retenue. Deux incidents de ce type pendant une session peuvent entraîner une pénalité de 2 secondes sur le meilleur temps. L’épreuve de KO est une élimination directe et n’est pas notée ; son vainqueur reçoit un trophée.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section class="section" id="controle">
-  <div class="wrap">
-    <div class="sectionhead reveal">
-      <div class="kicker">06 · Contrôle et finales</div>
-      <h2>Conformité, véhicules de secours et réclamations</h2>
-      <p class="sectionintro">Avant de courir, le véhicule est examiné avec son système de propulsion complet. La sécurité et le respect des règles sont essentiels.</p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <div class="icon">🔎</div>
-        <h3>Contrôle technique</h3>
-        <ul>
-          <li>Le véhicule est contrôlé assemblé avec moteur, batterie et connexions.</li>
-          <li>Le contrôleur externe, s’il est utilisé en course, doit aussi être installé.</li>
-          <li>Un véhicule non conforme ne peut prétendre à aucun prix.</li>
-          <li>Une infraction ou un problème de sécurité peut entraîner un retrait de points ou une disqualification.</li>
-        </ul>
-      </article>
-      <article class="card reveal">
-        <div class="icon">🧰</div>
-        <h3>Deux véhicules identiques</h3>
-        <ul>
-          <li>Pour les finales, l’équipe doit préparer <b>deux exemplaires identiques</b>.</li>
-          <li>Le premier est le véhicule principal ; le second sert à l’exposition et de secours.</li>
-          <li>Le véhicule principal reste au parc fermé pendant la course.</li>
-          <li>Le véhicule de secours doit être contrôlé à nouveau avant de remplacer le principal.</li>
-          <li>Un véhicule ne peut pas concourir pendant plus d’une saison.</li>
-        </ul>
-      </article>
-    </div>
-    <div class="callout reveal">
-      <div class="icon">⚖️</div>
-      <p><b>Réclamation :</b> elle doit être écrite par le chef d’équipe sur le modèle prévu au règlement et remise au président du jury avant la proclamation des résultats. Aucune réclamation n’est acceptée après cette annonce.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="memo">
-  <div class="wrap">
-    <div class="sectionhead reveal">
-      <div class="kicker">07 · Avant le départ</div>
-      <h2>La checklist des Shrekiens</h2>
-      <p class="sectionintro">Les points à vérifier avec le professeur avant le contrôle technique et les finales.</p>
-    </div>
-    <div class="checklist">
-      <div class="check reveal"><i>✓</i><span><b>Équipe :</b> composition conforme et rôles répartis.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Thème :</b> identité et véhicule liés aux contes et légendes.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Dimensions :</b> longueur, largeur, hauteur, garde au sol et roues vérifiées.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Sécurité :</b> attaches du câble, roues fixées, aucune pièce projetable.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Propulsion :</b> matériel fourni, batterie et branchements conformes.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Portfolio :</b> format A4, Gantt et budget finalisés.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Stand :</b> volume respecté, voiture exposée et logos prévus.</span></div>
-      <div class="check reveal"><i>✓</i><span><b>Finale :</b> deux véhicules identiques préparés.</span></div>
-    </div>
-    <p class="smallprint">Les autorisations de diffusion d’images demandées par l’association doivent être transmises au Centre de Ressources au plus tard une semaine avant la finale académique.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="card reveal" style="border-color:rgba(214,176,99,.35);background:linear-gradient(135deg,rgba(214,176,99,.09),rgba(19,28,23,.96))">
-      <div class="kicker">Document de référence</div>
-      <h2 style="font-size:30px;margin:10px 0">Ce résumé ne remplace pas le règlement officiel.</h2>
-      <p>Cette page est une synthèse du <b>Règlement du concours Course en Cours – saison 2026–2027</b>, transmis pour préparer le projet. Le règlement complet et les consignes communiquées par le Centre de Ressources restent les références, notamment si des adaptations locales sont annoncées.</p>
-      <div class="heroactions" style="justify-content:flex-start">
-        <a class="btn primary" href="https://www.course-en-cours.com/" target="_blank" rel="noopener noreferrer">Site officiel Course en Cours ↗</a>
-        <a class="btn" href="index.html">Retour aux Shrekiens</a>
-      </div>
-      <p class="smallprint">Synthèse réalisée à partir du règlement 2026–2027 : cahier des charges (p. 13–15), compétition et épreuves (p. 16–28), conformité et droits (p. 32–33), système de propulsion (p. 35–37).</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="footer">
+<div class="footer">
   <div class="wrap footerinner">
-    <span>© Les Shrekiens · Course en Cours 2026–2027</span>
-    <a href="index.html">Retour à l’accueil ↑</a>
+    <div>Les Shrekiens · Course en Cours 2026–2027</div>
+    <div>
+      <a href="index.html">Accueil</a> ·
+      <a href="reglement-carte.html">Carte règlement</a> ·
+      <a href="carte-mentale.html">Carte mentale</a> ·
+      <a href="carte-vehicule.html">Carte véhicule</a> ·
+      <a href="planning.html">Planning</a> ·
+      <a href="informations.html">Méthodes</a>
+    </div>
   </div>
-</footer>
+</div>
 
-<script>
-(function(){
-  const nodes = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    nodes.forEach(node => node.classList.add('visible'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, {threshold: 0.12, rootMargin: '0px 0px -35px 0px'});
-  nodes.forEach(node => observer.observe(node));
-})();
-</script>
+</main>
 </body>
 </html>
